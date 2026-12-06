@@ -1,0 +1,6 @@
+{
+  "name": "Oceanic Harvest Global",
+  "description": "Cổng thông tin xuất khẩu thủy hải sản B2B Việt Nam — Tôm thẻ chân trắng, Tôm sú sinh thái, Phi lê cá tra và Sản phẩm giá trị gia tăng với chuỗi cung ứng lạnh -18°C.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
