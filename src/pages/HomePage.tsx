@@ -31,10 +31,13 @@ type FilterOption = 'all' | ProductCategory;
 
 interface MarketRegion {
   id: 'eu' | 'na' | 'jp' | 'au';
+  shortLabel: string;
   label: string;
   cities: string;
   cx: number;
   cy: number;
+  labelDx: number;
+  labelDy: number;
   routePath: string;
   portDetail: string;
 }
@@ -42,38 +45,50 @@ interface MarketRegion {
 const MARKET_REGIONS: MarketRegion[] = [
   {
     id: 'eu',
+    shortLabel: 'EU',
     label: 'EU · 36%',
     cities: 'Đức, Hà Lan, Pháp',
-    cx: 420,
-    cy: 95,
-    routePath: 'M615,185 Q520,110 420,95',
+    cx: 82,
+    cy: 112,
+    labelDx: 0,
+    labelDy: -16,
+    routePath: 'M305,229 Q198,258 148,182 T82,112',
     portDetail: 'Cảng Rotterdam, Hamburg, Antwerp · Thời gian vận chuyển 26–30 ngày',
   },
   {
     id: 'na',
+    shortLabel: 'Bắc Mỹ',
     label: 'Bắc Mỹ · 28%',
     cities: 'Hoa Kỳ, Canada',
-    cx: 165,
-    cy: 115,
-    routePath: 'M615,185 Q420,20 165,115',
+    cx: 591,
+    cy: 185,
+    labelDx: 0,
+    labelDy: -16,
+    routePath: 'M305,229 Q455,112 591,185',
     portDetail: 'Cảng Los Angeles, Houston, Vancouver · Thời gian vận chuyển 18–24 ngày',
   },
   {
     id: 'jp',
+    shortLabel: 'Nhật & Hàn',
     label: 'Nhật & Hàn · 24%',
     cities: 'Tokyo, Osaka, Busan',
-    cx: 695,
-    cy: 125,
-    routePath: 'M615,185 Q665,150 695,125',
+    cx: 376,
+    cy: 169,
+    labelDx: 14,
+    labelDy: -14,
+    routePath: 'M305,229 Q344,194 376,169',
     portDetail: 'Cảng Tokyo, Osaka, Busan · Thời gian vận chuyển 6–9 ngày',
   },
   {
     id: 'au',
+    shortLabel: 'Úc & khác',
     label: 'Úc & khác · 12%',
     cities: 'Sydney, Dubai, Anh',
-    cx: 675,
-    cy: 275,
-    routePath: 'M615,185 Q650,235 675,275',
+    cx: 404,
+    cy: 336,
+    labelDx: 14,
+    labelDy: 20,
+    routePath: 'M305,229 Q396,228 404,336',
     portDetail: 'Cảng Sydney, Jebel Ali, Felixstowe · Thời gian vận chuyển 12–25 ngày',
   },
 ];
@@ -104,11 +119,12 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
         <div className="absolute inset-0">
           <ResilientImage
             src={IMAGES.hero}
-            alt="Tôm sú tươi và phi lê cá tra đặt trên đá vụn tại studio Oceanic Harvest Global"
-            className="w-full h-full object-cover object-right opacity-75"
+            alt="Ghẹ xanh tươi sống tung bọt nước trong trẻo tại Oceanic Harvest Global"
+            className="w-full h-full object-cover object-right opacity-100"
             fallbackLabel="Oceanic Harvest Global Export"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ocean-navy via-ocean-navy/85 to-ocean-navy/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ocean-navy via-ocean-navy/85 via-45% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ocean-navy/90 via-ocean-navy/35 via-30% to-transparent" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-page-margin py-16 lg:py-section-lg flex flex-col gap-gutter-xl">
@@ -572,25 +588,26 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
                 </span>
               </div>
 
-              {/* Minimalist World Map SVG */}
-              <div className="w-full bg-light-surface-container-low rounded p-4 border border-light-outline-variant">
-                <svg
-                  viewBox="0 0 800 380"
-                  className="w-full h-auto"
-                  role="img"
-                  aria-label="Bản đồ thế giới tối giản hiển thị các thị trường xuất khẩu trọng điểm từ Việt Nam"
-                >
-                  {/* Simplified Continents Silhouette */}
-                  <g fill="#CBD5E1">
-                    <path d="M90,75 L210,60 L255,95 L220,145 L175,165 L145,190 L115,155 L75,125 Z" />
-                    <path d="M195,205 L245,215 L275,260 L245,335 L215,345 L195,285 L180,235 Z" />
-                    <path d="M365,65 L455,55 L485,95 L445,125 L395,125 L360,105 Z" />
-                    <path d="M365,145 L455,140 L495,195 L465,285 L420,305 L385,250 L355,190 Z" />
-                    <path d="M480,60 L665,65 L705,120 L670,175 L615,200 L565,195 L515,160 L485,115 Z" />
-                    <path d="M625,245 L710,245 L725,305 L665,320 L620,290 Z" />
-                  </g>
+              {/* 3D Maritime Strategy Map with Interactive Market Pins */}
+              <div className="relative w-full aspect-video bg-ocean-navy rounded overflow-hidden border border-light-outline-variant">
+                <ResilientImage
+                  src={IMAGES.exportStrategyMap}
+                  alt="Bản đồ hàng hải 3D tầm nhìn chiến lược xuất khẩu thủy hải sản từ Việt Nam tới EU, Bắc Mỹ, Nhật Bản và Úc"
+                  className="w-full h-full object-cover"
+                  fallbackLabel="Bản đồ mạng lưới xuất khẩu toàn cầu"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ocean-navy/75 via-transparent to-transparent"
+                />
 
-                  {/* Shipping Routes from Vietnam (615, 185) */}
+                <svg
+                  viewBox="0 0 800 450"
+                  className="absolute inset-0 w-full h-full"
+                  role="img"
+                  aria-label="Bản đồ hàng hải 3D tương tác hiển thị 4 tuyến xuất khẩu trọng điểm từ Việt Nam"
+                >
+                  {/* Highlighted Maritime Route Overlay */}
                   <g fill="none">
                     {MARKET_REGIONS.map((region) => {
                       const isHighlighted = selectedMarket === region.id;
@@ -598,36 +615,100 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
                         <path
                           key={region.id}
                           d={region.routePath}
-                          stroke={isHighlighted ? '#D12B38' : '#0284C7'}
-                          strokeWidth={isHighlighted ? 3 : 2}
-                          strokeDasharray="5 4"
+                          stroke={isHighlighted ? '#D12B38' : '#93CCFF'}
+                          strokeWidth={isHighlighted ? 3.5 : 1.5}
+                          strokeOpacity={isHighlighted ? 0.95 : 0.4}
+                          strokeDasharray={isHighlighted ? '8 5' : '4 5'}
+                          className="transition-opacity duration-200"
                         />
                       );
                     })}
                   </g>
 
                   {/* Vietnam Origin Hub */}
-                  <circle cx="615" cy="185" r="7" fill="#E63946" />
-                  <circle cx="615" cy="185" r="12" fill="none" stroke="#E63946" strokeWidth="1.5" />
+                  <g className="pointer-events-none">
+                    <circle cx="305" cy="229" r="14" fill="none" stroke="#D12B38" strokeWidth="1.75" strokeOpacity="0.85" />
+                    <circle cx="305" cy="229" r="6" fill="#D12B38" stroke="#FFFFFF" strokeWidth="1.5" />
+                    <text
+                      x="305"
+                      y="256"
+                      textAnchor="middle"
+                      fill="#FFFFFF"
+                      stroke="#0B2545"
+                      strokeWidth="3.5"
+                      paintOrder="stroke"
+                      fontSize="12"
+                      fontWeight="700"
+                    >
+                      Việt Nam
+                    </text>
+                  </g>
 
-                  {/* Key Export Market Pins */}
+                  {/* Key Export Market Interactive Pins */}
                   {MARKET_REGIONS.map((region) => {
                     const isHighlighted = selectedMarket === region.id;
                     return (
-                      <circle
+                      <g
                         key={region.id}
-                        cx={region.cx}
-                        cy={region.cy}
-                        r={isHighlighted ? 8 : 6}
-                        fill={isHighlighted ? '#D12B38' : '#0B2545'}
-                        className="cursor-pointer transition-all duration-150"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Chọn thị trường ${region.label}: ${region.cities}`}
+                        aria-pressed={isHighlighted}
                         onClick={() =>
                           setSelectedMarket((prev) => (prev === region.id ? null : region.id))
                         }
-                      />
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedMarket((prev) => (prev === region.id ? null : region.id));
+                          }
+                        }}
+                        className="cursor-pointer focus:outline-none"
+                      >
+                        <circle cx={region.cx} cy={region.cy} r="20" fill="transparent" />
+                        <circle
+                          cx={region.cx}
+                          cy={region.cy}
+                          r={isHighlighted ? 14 : 11}
+                          fill={isHighlighted ? '#D12B38' : '#0284C7'}
+                          fillOpacity={isHighlighted ? 0.28 : 0.22}
+                          className="transition-all duration-150"
+                        />
+                        <circle
+                          cx={region.cx}
+                          cy={region.cy}
+                          r={isHighlighted ? 8 : 6}
+                          fill={isHighlighted ? '#D12B38' : '#93CCFF'}
+                          stroke="#FFFFFF"
+                          strokeWidth="2"
+                          className="transition-all duration-150"
+                        />
+                        <text
+                          x={region.cx + region.labelDx}
+                          y={region.cy + region.labelDy}
+                          textAnchor="middle"
+                          fill={isHighlighted ? '#FFFFFF' : '#E7F2FF'}
+                          stroke="#0B2545"
+                          strokeWidth="3.5"
+                          paintOrder="stroke"
+                          fontSize="12"
+                          fontWeight="700"
+                        >
+                          {region.shortLabel}
+                        </text>
+                      </g>
                     );
                   })}
                 </svg>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenLightbox('export-strategy-map')}
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-ocean-navy/85 border border-light-inverse-primary/35 text-on-ocean-navy font-label text-label-md backdrop-blur-xs hover:bg-ocean-navy transition-colors whitespace-nowrap"
+                >
+                  <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Phóng to bản đồ chiến lược</span>
+                </button>
               </div>
 
               {activeMarketInfo && (

@@ -109,12 +109,13 @@ export interface GalleryItem {
 }
 
 export const IMAGES = {
-  hero: '/src/assets/images/hero_seafood_export_1796588993330.jpg',
+  hero: '/assets/aistudio/Blue_crab_599af46f.jpg',
   vannamei: '/src/assets/images/product_vannamei_pd_1796588993608.jpg',
   blackTiger: '/src/assets/images/product_black_tiger_1796588995670.jpg',
   pangasius: '/src/assets/images/product_pangasius_fillet_1796588994936.jpg',
   valueAdded: '/src/assets/images/product_value_added_1796588995268.jpg',
   coldChainFacility: '/src/assets/images/cold_chain_facility_1796588996928.jpg',
+  exportStrategyMap: '/src/assets/images/export_strategy_map_1796699706327.jpg',
   sustainabilityFarm:
     'https://lh3.googleusercontent.com/aida/ALJJyrBCw8fQcWfyXi1yf0urZQdwQXBuuR3petv6eviIj_7XxCvAuO2IuPr7Q8dDm4Ou1WhmvfWj3qUBSLSW62dBVpkLEux4eCXDXt4DD475054Nc7_lPUl7wESyPgLziIZZ5OJ0tIxCuuSRe9LPMrqpSXpjxBLk2P5WWODMJFT2b8mUFPUNmwb1jumfzC_CzWYJCI_qX-dr7O3HjVhYg6GanhNlCqLOBT0ntPWRwM9YmujN7i4HBhYbd0yGiJJxCgucYJzns8076o8',
 };
@@ -123,11 +124,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'hero',
     src: IMAGES.hero,
-    alt: 'Bộ sản phẩm thủy hải sản xuất khẩu chủ lực trên đá tinh khiết — Oceanic Harvest Global',
-    title: 'Bộ sản phẩm xuất khẩu chủ lực trên đá lạnh',
-    category: 'Studio thương mại · Tổng quan',
+    alt: 'Ghẹ xanh tươi sống tung bọt nước trong trẻo — Oceanic Harvest Global',
+    title: 'Thủy hải sản tươi sống xuất khẩu toàn cầu',
+    category: 'Ảnh bìa trang chủ · Oceanic Harvest',
     caption:
-      'Tôm sú nguyên con, tôm thẻ chân trắng bóc vỏ IQF và phi lê cá tra trắng xuất khẩu chuẩn EU, Hoa Kỳ và Nhật Bản.',
+      'Nguồn nguyên liệu thủy hải sản tươi sạch chuẩn xuất khẩu từ vùng biển và vùng nuôi ĐBSCL, xử lý khép kín theo tiêu chuẩn BRCGS và ASC.',
     specs: 'Mã nhà máy EU: DL 486 · Cấp đông -40°C · Bảo quản -18°C',
   },
   {
@@ -187,6 +188,16 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       '4 dây chuyền cấp đông băng chuyền IQF công suất 60 tấn/ngày và kho lạnh 4.500 tấn vận hành khép kín theo tiêu chuẩn vệ sinh thực phẩm quốc tế.',
     specs: 'Xử lý trong 4 giờ · Cấp đông tâm -18°C · Truy xuất mã QR 100%',
+  },
+  {
+    id: 'export-strategy-map',
+    src: IMAGES.exportStrategyMap,
+    alt: 'Bản đồ hàng hải 3D thể hiện tầm nhìn chiến lược kết nối xuất khẩu thủy hải sản từ Việt Nam ra toàn cầu',
+    title: 'Mạng lưới Hàng hải & Tầm nhìn Xuất khẩu Toàn cầu',
+    category: 'Chiến lược toàn cầu · 38+ Quốc gia',
+    caption:
+      'Từ trung tâm vùng nguyên liệu Đồng bằng sông Cửu Long, các tuyến container lạnh chuyên dụng kết nối trực tiếp tới hệ thống cảng nước sâu tại EU, Bắc Mỹ, Nhật Bản, Hàn Quốc và Úc.',
+    specs: '18.500 tấn/năm · 4 Tuyến biển trọng điểm · Container lạnh -18°C IoT',
   },
 ];
 
