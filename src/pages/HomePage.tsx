@@ -48,11 +48,11 @@ const MARKET_REGIONS: MarketRegion[] = [
     shortLabel: 'EU',
     label: 'EU · 36%',
     cities: 'Đức, Hà Lan, Pháp',
-    cx: 82,
-    cy: 112,
+    cx: 376,
+    cy: 124,
     labelDx: 0,
     labelDy: -16,
-    routePath: 'M305,229 Q198,258 148,182 T82,112',
+    routePath: 'M620,224 Q494,186 376,124',
     portDetail: 'Cảng Rotterdam, Hamburg, Antwerp · Thời gian vận chuyển 26–30 ngày',
   },
   {
@@ -60,11 +60,11 @@ const MARKET_REGIONS: MarketRegion[] = [
     shortLabel: 'Bắc Mỹ',
     label: 'Bắc Mỹ · 28%',
     cities: 'Hoa Kỳ, Canada',
-    cx: 591,
-    cy: 185,
+    cx: 96,
+    cy: 164,
     labelDx: 0,
     labelDy: -16,
-    routePath: 'M305,229 Q455,112 591,185',
+    routePath: 'M620,224 L96,164',
     portDetail: 'Cảng Los Angeles, Houston, Vancouver · Thời gian vận chuyển 18–24 ngày',
   },
   {
@@ -72,11 +72,11 @@ const MARKET_REGIONS: MarketRegion[] = [
     shortLabel: 'Nhật & Hàn',
     label: 'Nhật & Hàn · 24%',
     cities: 'Tokyo, Osaka, Busan',
-    cx: 376,
-    cy: 169,
-    labelDx: 14,
-    labelDy: -14,
-    routePath: 'M305,229 Q344,194 376,169',
+    cx: 696,
+    cy: 162,
+    labelDx: 10,
+    labelDy: -16,
+    routePath: 'M620,224 Q668,200 696,162',
     portDetail: 'Cảng Tokyo, Osaka, Busan · Thời gian vận chuyển 6–9 ngày',
   },
   {
@@ -84,11 +84,11 @@ const MARKET_REGIONS: MarketRegion[] = [
     shortLabel: 'Úc & khác',
     label: 'Úc & khác · 12%',
     cities: 'Sydney, Dubai, Anh',
-    cx: 404,
-    cy: 336,
-    labelDx: 14,
-    labelDy: 20,
-    routePath: 'M305,229 Q396,228 404,336',
+    cx: 724,
+    cy: 338,
+    labelDx: 0,
+    labelDy: 24,
+    routePath: 'M620,224 Q686,270 724,338',
     portDetail: 'Cảng Sydney, Jebel Ali, Felixstowe · Thời gian vận chuyển 12–25 ngày',
   },
 ];
@@ -607,6 +607,33 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
                   role="img"
                   aria-label="Bản đồ hàng hải 3D tương tác hiển thị 4 tuyến xuất khẩu trọng điểm từ Việt Nam"
                 >
+                  <defs>
+                    <marker
+                      id="route-arrow-default"
+                      viewBox="0 0 18 10"
+                      refX="16"
+                      refY="5"
+                      markerWidth="18"
+                      markerHeight="10"
+                      markerUnits="userSpaceOnUse"
+                      orient="auto"
+                    >
+                      <path d="M0,1.5 L8,5 L0,8.5 Z" fill="#93CCFF" fillOpacity="0.85" />
+                    </marker>
+                    <marker
+                      id="route-arrow-active"
+                      viewBox="0 0 18 10"
+                      refX="17"
+                      refY="5"
+                      markerWidth="18"
+                      markerHeight="10"
+                      markerUnits="userSpaceOnUse"
+                      orient="auto"
+                    >
+                      <path d="M0,1 L9,5 L0,9 Z" fill="#D12B38" />
+                    </marker>
+                  </defs>
+
                   {/* Highlighted Maritime Route Overlay */}
                   <g fill="none">
                     {MARKET_REGIONS.map((region) => {
@@ -616,9 +643,15 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
                           key={region.id}
                           d={region.routePath}
                           stroke={isHighlighted ? '#D12B38' : '#93CCFF'}
-                          strokeWidth={isHighlighted ? 3.5 : 1.5}
-                          strokeOpacity={isHighlighted ? 0.95 : 0.4}
+                          strokeWidth={isHighlighted ? 3.2 : 1.75}
+                          strokeOpacity={isHighlighted ? 0.95 : 0.6}
                           strokeDasharray={isHighlighted ? '8 5' : '4 5'}
+                          strokeLinecap="round"
+                          markerEnd={
+                            isHighlighted
+                              ? 'url(#route-arrow-active)'
+                              : 'url(#route-arrow-default)'
+                          }
                           className="transition-opacity duration-200"
                         />
                       );
@@ -627,11 +660,11 @@ export function HomePage({ onNavigate, onOpenLightbox }: HomePageProps) {
 
                   {/* Vietnam Origin Hub */}
                   <g className="pointer-events-none">
-                    <circle cx="305" cy="229" r="14" fill="none" stroke="#D12B38" strokeWidth="1.75" strokeOpacity="0.85" />
-                    <circle cx="305" cy="229" r="6" fill="#D12B38" stroke="#FFFFFF" strokeWidth="1.5" />
+                    <circle cx="620" cy="224" r="14" fill="none" stroke="#D12B38" strokeWidth="1.75" strokeOpacity="0.85" />
+                    <circle cx="620" cy="224" r="6" fill="#D12B38" stroke="#FFFFFF" strokeWidth="1.5" />
                     <text
-                      x="305"
-                      y="256"
+                      x="602"
+                      y="248"
                       textAnchor="middle"
                       fill="#FFFFFF"
                       stroke="#0B2545"

@@ -114,10 +114,9 @@ export const IMAGES = {
   blackTiger: '/src/assets/images/product_black_tiger_1796588995670.jpg',
   pangasius: '/src/assets/images/product_pangasius_fillet_1796588994936.jpg',
   valueAdded: '/src/assets/images/product_value_added_1796588995268.jpg',
-  coldChainFacility: '/src/assets/images/cold_chain_facility_1796588996928.jpg',
-  exportStrategyMap: '/src/assets/images/export_strategy_map_1796699706327.jpg',
-  sustainabilityFarm:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBCw8fQcWfyXi1yf0urZQdwQXBuuR3petv6eviIj_7XxCvAuO2IuPr7Q8dDm4Ou1WhmvfWj3qUBSLSW62dBVpkLEux4eCXDXt4DD475054Nc7_lPUl7wESyPgLziIZZ5OJ0tIxCuuSRe9LPMrqpSXpjxBLk2P5WWODMJFT2b8mUFPUNmwb1jumfzC_CzWYJCI_qX-dr7O3HjVhYg6GanhNlCqLOBT0ntPWRwM9YmujN7i4HBhYbd0yGiJJxCgucYJzns8076o8',
+  coldChainFacility: '/assets/aistudio/Screenshot_2026-12-08_102210_72c31b06.png',
+  exportStrategyMap: '/src/assets/images/maritime_vision_map_1796700447823.jpg',
+  sustainabilityFarm: '/src/assets/images/mangrove_shrimp_eco_farm_1796706661435.jpg',
 };
 
 export const GALLERY_ITEMS: GalleryItem[] = [
