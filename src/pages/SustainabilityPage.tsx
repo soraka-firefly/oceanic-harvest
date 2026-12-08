@@ -24,7 +24,7 @@ export function SustainabilityPage() {
           <div className="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
             <ResilientImage
               src={IMAGES.sustainabilityFarm}
-              alt="Tôm sú sinh thái bơi lội tự nhiên giữa hệ rễ đước và mặt nước bình minh tại vùng nuôi Đồng bằng sông Cửu Long"
+              alt="Đội tàu khai thác và vùng biển thủy hải sản trong lành tại Việt Nam"
               className="w-full h-80 sm:h-[460px] lg:h-[520px] object-cover object-center"
               fallbackLabel="Vùng nuôi tôm rừng sinh thái ĐBSCL"
             />

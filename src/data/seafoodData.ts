@@ -116,7 +116,7 @@ export const IMAGES = {
   valueAdded: '/src/assets/images/product_value_added_1796588995268.jpg',
   coldChainFacility: '/assets/aistudio/Screenshot_2026-12-08_102210_72c31b06.png',
   exportStrategyMap: '/src/assets/images/maritime_vision_map_1796700447823.jpg',
-  sustainabilityFarm: '/src/assets/images/mangrove_shrimp_eco_farm_1796706661435.jpg',
+  sustainabilityFarm: '/assets/aistudio/pexels-nguy-n-hoang-957279-34250770_79770f5a.jpg',
 };
 
 export const GALLERY_ITEMS: GalleryItem[] = [
